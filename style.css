@@ -1,0 +1,154 @@
+/* 色はポートフォリオ（パステル版）と同じトークンにそろえています */
+:root {
+  --bg: #FBF8F2;
+  --ink: #3E3A34;
+  --ink-soft: #7A7468;
+  --board: #EFE8DA;
+  --tile: #FFFFFF;
+  --tile-edge: #E2D9C7;
+  --blue: #AFCEDE;
+  --blue-deep: #5C86A0;
+  --yellow: #F3D998;
+  --yellow-ink: #5A4A1C;
+  --scrim: rgba(62, 58, 52, 0.35);
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #23211E;
+    --ink: #F1ECE3;
+    --ink-soft: #B3AB9E;
+    --board: #2F2C27;
+    --tile: #3A3631;
+    --tile-edge: #4A453E;
+    --blue: #6E93A8;
+    --blue-deep: #A9CBDD;
+    --yellow: #D9BD72;
+    --yellow-ink: #2B2410;
+    --scrim: rgba(0, 0, 0, 0.55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #23211E;
+  --ink: #F1ECE3;
+  --ink-soft: #B3AB9E;
+  --board: #2F2C27;
+  --tile: #3A3631;
+  --tile-edge: #4A453E;
+  --blue: #6E93A8;
+  --blue-deep: #A9CBDD;
+  --yellow: #D9BD72;
+  --yellow-ink: #2B2410;
+  --scrim: rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
+
+.screen { width: min(420px, 92vw); padding: 32px 0; text-align: center; }
+.screen[hidden] { display: none; }
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 8vw, 40px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.hint { margin: 0 0 28px; color: var(--ink-soft); font-size: 14px; }
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 14px 34px;
+  font-size: 16px;
+  font-weight: 700;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+  cursor: pointer;
+  transition: transform 0.12s;
+}
+.btn:active { transform: scale(0.96); }
+.btn.quiet { background: transparent; color: var(--ink-soft); box-shadow: inset 0 0 0 1.5px var(--tile-edge); }
+
+/* スタート画面：完成形の盤面をそのまま見本として見せる */
+.preview { width: 180px; margin: 0 auto 32px; pointer-events: none; }
+
+/* 盤面 */
+.status { display: flex; justify-content: space-between; margin: 0 4px 12px; color: var(--ink-soft); font-size: 14px; }
+.status strong { color: var(--ink); font-size: 18px; }
+
+.board {
+  --gap: 8px;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: var(--gap);
+  border-radius: 24px;
+  background: var(--board);
+}
+.tile {
+  --size: calc((100% - var(--gap) * 5) / 4);
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  width: calc((100% - var(--gap) * 5) / 4);
+  height: calc((100% - var(--gap) * 5) / 4);
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 16px;
+  background: var(--tile);
+  box-shadow: inset 0 -4px 0 var(--tile-edge);
+  font-size: clamp(22px, 7vw, 32px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(.3, .7, .4, 1);
+}
+.tile.in-place { background: var(--blue); box-shadow: inset 0 -4px 0 color-mix(in srgb, var(--blue) 70%, var(--ink) 30%); }
+.tile.locked { cursor: default; }
+.preview .tile { font-size: 14px; border-radius: 8px; box-shadow: inset 0 -2px 0 var(--tile-edge); }
+.preview.board { --gap: 4px; border-radius: 14px; }
+
+.actions { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+
+/* クリア時のダイアログ（Java版の AlertDialog にあたる部分） */
+.dialog-wrap {
+  position: fixed; inset: 0;
+  display: grid; place-items: center;
+  background: var(--scrim);
+  padding: 20px;
+}
+.dialog-wrap[hidden] { display: none; }
+.dialog {
+  width: min(320px, 100%);
+  padding: 30px 24px 24px;
+  border-radius: 24px;
+  background: var(--bg);
+  text-align: center;
+  animation: pop 0.35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.dialog h2 { margin: 0 0 8px; font-size: 24px; font-weight: 900; }
+.dialog p { margin: 0 0 22px; color: var(--ink-soft); font-size: 14px; }
+.dialog .actions { flex-direction: column; margin-top: 0; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .btn { transition: none; }
+  .dialog { animation: none; }
+}

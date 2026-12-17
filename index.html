@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15パズル</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- スタート画面（Java版の MainActivity） -->
+<section class="screen" id="startScreen">
+  <h1>15パズル</h1>
+  <p class="hint">1から15の順に並べたらクリアです</p>
+  <div class="board preview" id="preview" aria-hidden="true"></div>
+  <button class="btn" id="startButton">スタート</button>
+</section>
+
+<!-- ゲーム画面（Java版の GameActivity） -->
+<section class="screen" id="gameScreen" hidden>
+  <div class="status">
+    <span>動かした回数 <strong id="moveCount">0</strong></span>
+    <span>空いているマスの隣をタップ</span>
+  </div>
+  <div class="board" id="board" role="grid" aria-label="15パズルの盤面"></div>
+  <div class="actions">
+    <button class="btn quiet" id="reshuffleButton">並べ直す</button>
+  </div>
+</section>
+
+<div class="dialog-wrap" id="clearDialog" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+    <h2 id="clearTitle">ゲームクリア！</h2>
+    <p id="clearMessage">おめでとうございます！</p>
+    <div class="actions">
+      <button class="btn" id="againButton">もう一度遊ぶ</button>
+      <button class="btn quiet" id="homeButton">スタート画面に戻る</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
