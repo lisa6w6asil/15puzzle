@@ -18,10 +18,8 @@
 ```
 15puzzle/
 ├── index.html      画面の構造（スタート画面・ゲーム画面・クリアダイアログ）
-├── css/
-│   └── style.css   見た目（ライト / ダークモード対応）
-├── js/
-│   └── script.js   ゲームの処理
+├── style.css   見た目（ライト / ダークモード対応）
+├── script.js   ゲームの処理
 └── README.md
 ```
 
